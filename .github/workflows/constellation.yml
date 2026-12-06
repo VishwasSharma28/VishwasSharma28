@@ -1,44 +1,44 @@
-name: constellation
+name: contribution-data
 
-# Regenerates the contribution constellation + stats SVGs from real GitHub data.
 on:
   schedule:
-    - cron: "17 3 * * *" # daily, 03:17 UTC
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write # only to commit the generated files
+  contents: write
 
 concurrency:
-  group: constellation
+  group: contribution-data
   cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 24 # runs the shared TypeScript layout module natively
-
-      - name: Generate assets
+          node-version: 24
+      - name: Generate live contribution data
         env:
-          # Built-in token: reads public contribution data. No secret to manage.
-          # For private-repo contributions, add a PAT secret named PROFILE_TOKEN.
-          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/generate.mjs
-
-      - name: Commit only if something changed
+      - name: Commit only changed generated files
         run: |
-          git add data assets
+          git add data/contributions.json data/contribution-terrain.json data/profile.json assets/calendar.svg assets/constellation.svg assets/stats.svg
           if git diff --cached --quiet; then
-            echo "No changes — nothing to commit."
+            echo "No generated changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh contribution constellation"
-          git push
+          git commit -m "chore: refresh contribution data"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main

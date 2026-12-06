@@ -1,44 +1,58 @@
-<div align="center">
-
-<a href="https://vishwassharma28.github.io/vishwassharma28/">
-  <img src="assets/hero.gif" alt="Interactive 3D relief of Vishwas Sharma's ASCII portrait, slowly rotating. Click to open the interactive version." width="720">
-</a>
-
-<sub><code>↑ click to open — drag to rotate, pinch to zoom</code></sub>
-
 # Vishwas Sharma
 
-Computer Science Engineering student · idea hoarder · building in silence.
+<sub><code>Computer Science Engineering student · exploring AI / ML, backend systems and open source.</code></sub>
 
-</div>
+<p align="center">
+  <a href="https://vishwassharma28.github.io/VishwasSharma28/">
+    <img src="assets/hero.gif" alt="Vishwas Sharma's existing ASCII portrait rendered as a rotating relief. Open the companion site for the interactive view." width="760">
+  </a><br>
+  <sub><code>SIGNATURE ARTIFACT · click to open the interactive view</code></sub>
+</p>
 
-&nbsp;
+---
 
-## Focus
+## 01 / Operator Profile
 
-**AI / ML** · **Backend development** · **Open source**
+Computer Science Engineering student exploring AI / ML, backend systems, developer tools, open source and distributed systems.
 
-I collect ideas faster than I ship them, and I'm working on the ratio.
+## 02 / Selected Projects
 
-## Selected projects
+- [FERRET](https://github.com/VishwasSharma28/FERRET)
+- [goa-rag](https://github.com/VishwasSharma28/goa-rag)
+- [TeamTryhardsPhantomProof](https://github.com/VishwasSharma28/TeamTryhardsPhantomProof)
+- [FLCut](https://github.com/VishwasSharma28/FLCut)
 
-- [**FERRET**](https://github.com/VishwasSharma28/FERRET)
-- [**goa-rag**](https://github.com/VishwasSharma28/goa-rag)
-- [**TeamTryhardsPhantomProof**](https://github.com/VishwasSharma28/TeamTryhardsPhantomProof)
-- [**FLCut**](https://github.com/VishwasSharma28/FLCut)
+The companion site reads each repository's current description and language metadata from GitHub when live profile data is generated.
 
-More on [my repositories](https://github.com/VishwasSharma28?tab=repositories).
+## 03 / Technology Stack
 
-## Activity
+| Category | Technologies |
+| --- | --- |
+| Languages | JavaScript, TypeScript |
+| AI / ML | AI / ML exploration |
+| Frontend | React, Vite, CSS, Three.js |
+| Backend | Node.js, GitHub GraphQL API |
+| Databases | None configured in the companion site |
+| Infrastructure and tools | GitHub Actions, GitHub Pages, Git |
 
-<img src="assets/stats.svg" alt="GitHub statistics: contributions, streaks, repositories and stars." width="100%">
+## 04 / GitHub Telemetry
 
-<img src="assets/constellation.svg" alt="Contribution constellation: every day with activity drawn as a star over the last twelve months." width="100%">
+<p><img src="assets/stats.svg" alt="Generated GitHub contribution, streak, repository, star, follower, pull request and issue statistics." width="100%"></p>
 
-<sub>Every star is a day with commits, issues or pull requests; brighter and larger means busier. Regenerated daily by GitHub Actions. <a href="https://vishwassharma28.github.io/vishwassharma28/#activity">Hover through the full history →</a></sub>
+## 05 / Contribution Calendar
 
-## Contact
+<p><img src="assets/calendar.svg" alt="Generated daily GitHub contribution calendar." width="100%"></p>
 
-[v2802sharma@gmail.com](mailto:v2802sharma@gmail.com) · [linkedin.com/in/vishwassharma28](https://linkedin.com/in/vishwassharma28)
+## 06 / Contribution Terrain
 
-<sub>The interactive site, the generator and the workflows live in this repository — see <a href="docs/DEPLOY.md">docs/DEPLOY.md</a>.</sub>
+The companion site includes an interactive, year-selectable contribution terrain with daily activity shown as tile height. Its SVG view works without WebGL.
+
+## 07 / Connect With Me
+
+<table>
+  <tr><td><b>LinkedIn</b></td><td><a href="https://linkedin.com/in/vishwassharma28">linkedin.com/in/vishwassharma28</a></td></tr>
+  <tr><td><b>Email</b></td><td><a href="mailto:v2802sharma@gmail.com">v2802sharma@gmail.com</a></td></tr>
+  <tr><td><b>GitHub</b></td><td><a href="https://github.com/VishwasSharma28">github.com/VishwasSharma28</a></td></tr>
+</table>
+
+<sub><a href="docs/DEPLOY.md">Deployment guide</a> · Companion site: <a href="https://vishwassharma28.github.io/VishwasSharma28/">vishwassharma28.github.io/VishwasSharma28</a></sub>

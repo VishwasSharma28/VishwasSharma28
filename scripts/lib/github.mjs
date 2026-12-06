@@ -101,7 +101,7 @@ export async function fetchRepos(token, login, names) {
   const fields = safe
     .map(
       (n, i) => `r${i}: repository(owner: ${JSON.stringify(login)}, name: ${JSON.stringify(n)}) {
-        name description url stargazerCount pushedAt isFork isArchived primaryLanguage { name }
+        name description url stargazerCount pushedAt isFork isArchived primaryLanguage { name } languages(first: 5) { nodes { name } }
       }`,
     )
     .join("\n");
@@ -113,6 +113,7 @@ export async function fetchRepos(token, login, names) {
       name: r.name,
       description: r.description,
       language: r.primaryLanguage?.name ?? null,
+      languages: r.languages.nodes.map((language) => language.name),
       stars: r.stargazerCount,
       url: r.url,
       pushedAt: r.pushedAt ? r.pushedAt.slice(0, 10) : null,

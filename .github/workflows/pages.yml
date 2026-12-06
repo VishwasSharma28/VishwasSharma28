@@ -1,47 +1,85 @@
 name: pages
 
-# Builds the interactive site and deploys it to GitHub Pages.
 on:
   push:
     branches: [main]
-    paths: ["site/**", "scripts/sync-site-data.mjs", "profile.config.json", "data/**", "assets/**"]
-  # Pushes made by the constellation workflow use the built-in token and do not
-  # trigger other workflows, so rebuild explicitly after each refresh.
+    paths:
+      - "site/**"
+      - "scripts/**"
+      - "profile.config.json"
+      - "data/**"
+      - "assets/**"
+      - ".github/workflows/pages.yml"
+      - ".github/workflows/constellation.yml"
   workflow_run:
-    workflows: [constellation]
+    workflows: [contribution-data]
     types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
+    outputs:
+      generated_changed: ${{ steps.generated.outputs.changed }}
+    permissions:
+      contents: read
+      pages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - id: generated
+        name: Check for a generated-data commit
+        if: github.event_name == 'workflow_run'
+        env:
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if git log --format=%s "$SOURCE_SHA..HEAD" | grep -Fxq "chore: refresh contribution data"; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: github.event_name != 'workflow_run' || steps.generated.outputs.changed == 'true'
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: site/package-lock.json
-      - run: npm ci
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'workflow_run' || steps.generated.outputs.changed == 'true'
+      - name: Install dependencies
+        if: github.event_name != 'workflow_run' || steps.generated.outputs.changed == 'true'
+        run: npm ci
         working-directory: site
-      - run: npm run build
+      - name: TypeScript checks
+        if: github.event_name != 'workflow_run' || steps.generated.outputs.changed == 'true'
+        run: npm run typecheck
+        working-directory: site
+      - name: Build production site
+        if: github.event_name != 'workflow_run' || steps.generated.outputs.changed == 'true'
+        run: npm run build
         working-directory: site
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'workflow_run' || steps.generated.outputs.changed == 'true'
         with:
           path: site/dist
 
   deploy:
     needs: build
+    if: needs.build.result == 'success' && (github.event_name != 'workflow_run' || needs.build.outputs.generated_changed == 'true')
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

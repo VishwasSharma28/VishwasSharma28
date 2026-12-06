@@ -7,7 +7,7 @@ export interface ContributionsFile {
   /** Calendar window covered, inclusive. */
   from: string;
   to: string;
-  /** Only days with at least one contribution are stored. */
+  /** Daily contribution counts, including zero-activity days. */
   years: Record<string, { total: number; days: [string, number][] }>;
 }
 
@@ -15,6 +15,7 @@ export interface ProjectMeta {
   name: string;
   description: string | null;
   language: string | null;
+  languages?: string[];
   stars: number;
   url: string;
   pushedAt: string | null;
@@ -27,6 +28,7 @@ export interface ProfileFile {
   publicRepos: number;
   starsReceived: number;
   totals: { contributions: number; commits: number; pullRequests: number; issues: number };
+  streak: { current: number; longest: number };
   projects: ProjectMeta[];
 }
 

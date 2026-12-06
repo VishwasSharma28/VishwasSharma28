@@ -1,10 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Relative base: the build works at any URL (project Pages, custom domain,
-// a local preview) without knowing the repository name.
 export default defineConfig({
-  base: "./",
+  base: "/VishwasSharma28/",
   plugins: [react()],
   server: { fs: { allow: [".."] } },
   build: {
