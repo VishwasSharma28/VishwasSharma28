@@ -29,9 +29,11 @@ jobs:
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/generate.mjs
+      - name: Render animated contribution trail
+        run: node scripts/render-contribution-arcade.mjs
       - name: Commit only changed generated files
         run: |
-          git add data/contributions.json data/contribution-terrain.json data/profile.json assets/calendar.svg assets/constellation.svg assets/stats.svg
+          git add data/contributions.json data/contribution-terrain.json data/profile.json assets/calendar.svg assets/constellation.svg assets/stats.svg assets/contribution-arcade.gif
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
             exit 0

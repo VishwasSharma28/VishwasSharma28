@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="188" viewBox="0 0 1120 188" role="img" aria-labelledby="title desc">
+  <title id="title">PhantomProof.ai</title>
+  <desc id="desc">AI-powered forensic verification with image analysis, OCR and semantic search.</desc>
+  <rect x="1" y="1" width="1118" height="186" rx="12" fill="#101A16" stroke="#294638" stroke-width="2"/>
+  <rect x="2" y="2" width="5" height="184" rx="2" fill="#B6F09C"/>
+  <rect x="30" y="34" width="70" height="70" rx="12" fill="#14231D" stroke="#294638"/>
+  <path d="M65 44l21 8v16c0 15-9 25-21 32-12-7-21-17-21-32V52z" fill="none" stroke="#42E8D4" stroke-width="5"/>
+  <path d="M55 68l7 7 14-15" fill="none" stroke="#B6F09C" stroke-width="5" stroke-linecap="square"/>
+  <text x="124" y="62" fill="#E6EEE8" font-family="Segoe UI,Arial,sans-serif" font-size="31" font-weight="700">PhantomProof.ai</text>
+  <text x="124" y="93" fill="#82948A" font-family="Segoe UI,Arial,sans-serif" font-size="18">AI-assisted forensic checks for media and digital proofs</text>
+  <rect x="124" y="119" width="94" height="29" rx="6" fill="#1B3025"/><text x="139" y="139" fill="#42E8D4" font-family="Consolas,monospace" font-size="14">FASTAPI</text>
+  <rect x="228" y="119" width="78" height="29" rx="6" fill="#1B3025"/><text x="246" y="139" fill="#B6F09C" font-family="Consolas,monospace" font-size="14">REACT</text>
+  <rect x="316" y="119" width="69" height="29" rx="6" fill="#1B3025"/><text x="332" y="139" fill="#D5A85C" font-family="Consolas,monospace" font-size="14">OCR</text>
+  <text x="1078" y="143" text-anchor="end" fill="#42E8D4" font-family="Consolas,monospace" font-size="14">OPEN REPOSITORY  ↗</text>
+</svg>

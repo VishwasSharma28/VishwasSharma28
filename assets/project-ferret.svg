@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="188" viewBox="0 0 1120 188" role="img" aria-labelledby="title desc">
+  <title id="title">FERRET</title>
+  <desc id="desc">Fast Exploration and Retrieval of Relevant Entities and Text. Go.</desc>
+  <rect x="1" y="1" width="1118" height="186" rx="12" fill="#101A16" stroke="#294638" stroke-width="2"/>
+  <rect x="2" y="2" width="5" height="184" rx="2" fill="#42E8D4"/>
+  <rect x="30" y="34" width="70" height="70" rx="12" fill="#14231D" stroke="#294638"/>
+  <circle cx="61" cy="63" r="17" fill="none" stroke="#B6F09C" stroke-width="6"/>
+  <path d="M74 76l14 14" stroke="#42E8D4" stroke-width="7" stroke-linecap="square"/>
+  <text x="124" y="62" fill="#E6EEE8" font-family="Segoe UI,Arial,sans-serif" font-size="31" font-weight="700">FERRET</text>
+  <text x="124" y="93" fill="#82948A" font-family="Segoe UI,Arial,sans-serif" font-size="18">Fast Exploration and Retrieval of Relevant Entities &amp; Text</text>
+  <rect x="124" y="119" width="68" height="29" rx="6" fill="#1B3025"/><text x="142" y="139" fill="#B6F09C" font-family="Consolas,monospace" font-size="14">GO</text>
+  <text x="1078" y="143" text-anchor="end" fill="#42E8D4" font-family="Consolas,monospace" font-size="14">OPEN REPOSITORY  ↗</text>
+</svg>
