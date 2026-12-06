@@ -1,0 +1,14 @@
+{
+  "login": "VishwasSharma28",
+  "name": "Vishwas Sharma",
+  "role": "Computer Science Engineering student",
+  "focus": ["AI / ML", "Backend Development", "Open Source"],
+  "tagline": "Idea hoarder. Builder. Experimental developer.",
+  "status": "Building in silence.",
+  "contact": {
+    "email": "v2802sharma@gmail.com",
+    "linkedin": "linkedin.com/in/vishwassharma28"
+  },
+  "featured": ["FERRET", "goa-rag", "TeamTryhardsPhantomProof", "FLCut"],
+  "site": "https://vishwassharma28.github.io/vishwassharma28/"
+}

@@ -1,0 +1,5 @@
+node_modules
+dist
+# Copied from ../data and ../assets by scripts/sync-site-data.mjs
+public/data
+public/assets

@@ -1,0 +1,44 @@
+name: constellation
+
+# Regenerates the contribution constellation + stats SVGs from real GitHub data.
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # only to commit the generated files
+
+concurrency:
+  group: constellation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # runs the shared TypeScript layout module natively
+
+      - name: Generate assets
+        env:
+          # Built-in token: reads public contribution data. No secret to manage.
+          # For private-repo contributions, add a PAT secret named PROFILE_TOKEN.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: node scripts/generate.mjs
+
+      - name: Commit only if something changed
+        run: |
+          git add data assets
+          if git diff --cached --quiet; then
+            echo "No changes — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh contribution constellation"
+          git push
