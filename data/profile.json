@@ -1,0 +1,71 @@
+{
+  "login": "VishwasSharma28",
+  "followers": 16,
+  "following": 24,
+  "publicRepos": 34,
+  "starsReceived": 0,
+  "totals": {
+    "contributions": 408,
+    "commits": 221,
+    "pullRequests": 1,
+    "issues": 0
+  },
+  "streak": {
+    "current": 58,
+    "longest": 58
+  },
+  "projects": [
+    {
+      "name": "FERRET",
+      "description": "Fast Exploration and Retrieval of Relevant Entities & Text",
+      "language": "Go",
+      "languages": [
+        "Go"
+      ],
+      "stars": 0,
+      "url": "https://github.com/VishwasSharma28/FERRET",
+      "pushedAt": "2026-09-12"
+    },
+    {
+      "name": "goa-rag",
+      "description": null,
+      "language": "Python",
+      "languages": [
+        "PowerShell",
+        "Shell",
+        "Python",
+        "HTML"
+      ],
+      "stars": 0,
+      "url": "https://github.com/VishwasSharma28/goa-rag",
+      "pushedAt": "2026-08-22"
+    },
+    {
+      "name": "TeamTryhardsPhantomProof",
+      "description": "Phantomproof AI",
+      "language": "JavaScript",
+      "languages": [
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Python"
+      ],
+      "stars": 0,
+      "url": "https://github.com/VishwasSharma28/TeamTryhardsPhantomProof",
+      "pushedAt": "2026-10-23"
+    },
+    {
+      "name": "FLCut",
+      "description": null,
+      "language": "TypeScript",
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "CSS"
+      ],
+      "stars": 0,
+      "url": "https://github.com/VishwasSharma28/FLCut",
+      "pushedAt": "2026-06-17"
+    }
+  ]
+}
